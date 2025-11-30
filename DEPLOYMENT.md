@@ -1,177 +1,236 @@
-# Heroku Deployment Guide
+# Vercel Deployment Guide
 
 ## Quick Start
 
-Follow these steps to deploy your ATPL Auction app to Heroku:
+Follow these steps to deploy your ATPL Auction app to Vercel:
 
 ### 1. Prerequisites
 
-- [ ] Heroku account (sign up at https://www.heroku.com)
-- [ ] Heroku CLI installed (download from https://devcenter.heroku.com/articles/heroku-cli)
-- [ ] Git installed and configured
+- [ ] Vercel account (sign up at https://vercel.com - free account available)
+- [ ] Git repository (GitHub, GitLab, or Bitbucket) - **Recommended**
+- OR Vercel CLI installed (for command-line deployment)
 
-### 2. Install Heroku CLI
+## Method 1: Deploy via Vercel Dashboard (Recommended - Easiest)
 
-Download and install from: https://devcenter.heroku.com/articles/heroku-cli
+### Step 1: Push to Git Repository
 
-### 3. Login to Heroku
+1. **Create a Git repository** (if you haven't already):
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   ```
 
-```bash
-heroku login
-```
+2. **Push to GitHub/GitLab/Bitbucket:**
+   - Create a new repository on GitHub/GitLab/Bitbucket
+   - Push your code:
+     ```bash
+     git remote add origin <your-repo-url>
+     git push -u origin main
+     ```
+     (Use `master` if that's your default branch)
 
-This will open a browser window for authentication.
+### Step 2: Deploy on Vercel
 
-### 4. Initialize Git (if not already done)
+1. **Go to Vercel**: https://vercel.com
+2. **Sign up/Login** with your GitHub/GitLab/Bitbucket account
+3. **Click "Add New Project"**
+4. **Import your repository** from the list
+5. **Configure the project:**
+   - Framework Preset: **Vite** (should auto-detect)
+   - Root Directory: `./` (default)
+   - Build Command: `npm run build` (auto-filled)
+   - Output Directory: `dist` (auto-filled)
+   - Install Command: `npm install` (auto-filled)
+6. **Click "Deploy"**
 
-```bash
-git init
-git add .
-git commit -m "Initial commit"
-```
+That's it! Your app will be deployed in seconds.
 
-### 5. Create Heroku App
+## Method 2: Deploy via Vercel CLI
 
-```bash
-heroku create your-app-name
-```
-
-Replace `your-app-name` with your desired app name. If you don't specify a name, Heroku will generate a random one.
-
-**Note:** App names must be unique across all Heroku apps.
-
-### 6. Deploy to Heroku
-
-```bash
-git push heroku main
-```
-
-If your default branch is `master`, use:
-```bash
-git push heroku master
-```
-
-### 7. Open Your App
+### Step 1: Install Vercel CLI
 
 ```bash
-heroku open
+npm install -g vercel
 ```
 
-This will open your deployed app in the browser.
+### Step 2: Login to Vercel
 
-## Useful Heroku Commands
+```bash
+vercel login
+```
+
+### Step 3: Deploy
+
+From your project directory:
+
+```bash
+vercel
+```
+
+Follow the prompts:
+- Set up and deploy? **Yes**
+- Which scope? (Select your account)
+- Link to existing project? **No** (for first deployment)
+- Project name? (Press Enter for default or enter custom name)
+- Directory? (Press Enter for `./`)
+- Override settings? **No** (Vercel auto-detects Vite)
+
+### Step 4: Deploy to Production
+
+```bash
+vercel --prod
+```
+
+## Accessing Your App
+
+After deployment, Vercel will provide you with:
+- **Production URL**: `https://your-app-name.vercel.app`
+- **Preview URLs**: For each deployment/commit
+
+## Updating Your App
+
+### Via Git (Automatic Deployments)
+
+1. **Make changes** to your code
+2. **Commit and push:**
+   ```bash
+   git add .
+   git commit -m "Your changes"
+   git push
+   ```
+3. **Vercel automatically deploys** - No manual steps needed!
+
+### Via CLI
+
+```bash
+vercel --prod
+```
+
+## Vercel Configuration
+
+The `vercel.json` file contains the deployment configuration:
+
+```json
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
+```
+
+This ensures:
+- ✅ Correct build command
+- ✅ Correct output directory
+- ✅ All routes serve `index.html` (for React Router compatibility)
+
+## Useful Vercel Commands
+
+### View Deployments
+```bash
+vercel ls
+```
+
+### View Project Info
+```bash
+vercel inspect
+```
 
 ### View Logs
 ```bash
-heroku logs --tail
+vercel logs
 ```
 
-### View App Info
+### Open Project Dashboard
 ```bash
-heroku info
+vercel
+```
+Then select "Open Dashboard"
+
+## Environment Variables
+
+### Via Dashboard:
+1. Go to your project on Vercel
+2. Click **Settings** → **Environment Variables**
+3. Add your variables
+4. Redeploy
+
+### Via CLI:
+```bash
+vercel env add VARIABLE_NAME
 ```
 
-### Restart App
-```bash
-heroku restart
-```
+## Custom Domain
 
-### Open App in Browser
-```bash
-heroku open
-```
+1. Go to your project on Vercel Dashboard
+2. Click **Settings** → **Domains**
+3. Add your domain
+4. Follow DNS configuration instructions
 
-### View App URL
-```bash
-heroku apps:info
-```
+## Advantages of Vercel
 
-### Scale Dynos (if needed)
-```bash
-heroku ps:scale web=1
-```
+- ✅ **Automatic deployments** from Git
+- ✅ **Preview deployments** for every commit/PR
+- ✅ **Fast global CDN**
+- ✅ **Zero configuration** for Vite/React
+- ✅ **Free tier** with generous limits
+- ✅ **Instant rollbacks**
+- ✅ **Analytics** (on paid plans)
 
 ## Troubleshooting
 
 ### Build Fails
 
-1. Check the build logs:
+1. **Check build logs** in Vercel Dashboard
+2. **Test build locally:**
    ```bash
-   heroku logs --tail
+   npm run build
    ```
-
-2. Common issues:
-   - Missing dependencies: Make sure all dependencies are in `package.json`
-   - Node version: Heroku will use the version specified in `engines.node`
-   - Build errors: Check that `npm run build` works locally
-
-### App Crashes
-
-1. Check runtime logs:
-   ```bash
-   heroku logs --tail
-   ```
-
-2. Common issues:
-   - Port binding: The app must listen on `process.env.PORT`
-   - Missing environment variables: Set them using `heroku config:set KEY=value`
+3. **Common issues:**
+   - Missing dependencies: Ensure all are in `package.json`
+   - Build errors: Fix any TypeScript/ESLint errors
+   - Node version: Vercel uses Node 18+ by default
 
 ### App Not Loading
 
-1. Verify the build completed:
-   ```bash
-   heroku logs --tail
-   ```
+1. **Check deployment logs** in Vercel Dashboard
+2. **Verify build output:**
+   - Ensure `dist` folder is created
+   - Check that `index.html` exists in `dist`
+3. **Check browser console** for errors
 
-2. Check that `dist` folder exists and contains built files
+### Routes Not Working
 
-3. Verify the server is running:
-   ```bash
-   heroku ps
-   ```
+- The `vercel.json` includes rewrites to handle all routes
+- If issues persist, ensure the rewrite rule is correct
 
-## Updating Your App
+## File Structure
 
-After making changes:
+Files needed for Vercel deployment:
 
-1. Commit your changes:
-   ```bash
-   git add .
-   git commit -m "Your commit message"
-   ```
+- ✅ `package.json` - Dependencies and scripts
+- ✅ `vercel.json` - Vercel configuration (optional but recommended)
+- ✅ `vite.config.js` - Vite configuration
+- ✅ `dist/` - Built files (created during deployment)
 
-2. Push to Heroku:
-   ```bash
-   git push heroku main
-   ```
+**Not needed:**
+- ❌ `server.js` - Vercel handles serving automatically
+- ❌ `Procfile` - Not used by Vercel
 
-## Environment Variables
+## Next Steps
 
-If you need to set environment variables:
+1. **Set up automatic deployments** by connecting your Git repository
+2. **Add custom domain** (optional)
+3. **Configure environment variables** (if needed)
+4. **Enable analytics** (optional, paid feature)
 
-```bash
-heroku config:set VARIABLE_NAME=value
-```
+## Support
 
-View all environment variables:
-```bash
-heroku config
-```
-
-## File Structure for Deployment
-
-The following files are required for Heroku deployment:
-
-- `package.json` - Contains dependencies and scripts
-- `Procfile` - Tells Heroku how to run your app
-- `server.js` - Express server to serve the built React app
-- `vite.config.js` - Vite configuration
-- `dist/` - Built files (created during deployment)
-
-## Notes
-
-- Heroku automatically runs `npm install` and `npm run build` during deployment
-- The app uses Express to serve static files from the `dist` directory
-- All routes are handled by serving `index.html` (for React Router compatibility)
-- The app listens on the port provided by Heroku (`process.env.PORT`)
-
+- Vercel Documentation: https://vercel.com/docs
+- Vercel Community: https://github.com/vercel/vercel/discussions

@@ -59,65 +59,51 @@ The built files will be in the `dist` directory.
 - Express (for production server)
 - Cred Club NeoPop CSS (via CDN)
 
-## Deployment to Heroku
+## Deployment to Vercel
 
-### Prerequisites
+### Quick Deploy (Recommended)
 
-1. Heroku account (sign up at https://www.heroku.com)
-2. Heroku CLI installed (download from https://devcenter.heroku.com/articles/heroku-cli)
-3. Git installed
+1. **Push your code to GitHub/GitLab/Bitbucket**
 
-### Deployment Steps
+2. **Go to [Vercel](https://vercel.com)** and sign up/login
 
-1. **Login to Heroku:**
+3. **Click "Add New Project"** and import your repository
+
+4. **Vercel auto-detects Vite** - just click "Deploy"!
+
+Your app will be live in seconds at `https://your-app-name.vercel.app`
+
+### Deploy via CLI
+
+1. **Install Vercel CLI:**
    ```bash
-   heroku login
+   npm install -g vercel
    ```
 
-2. **Create a new Heroku app:**
+2. **Login:**
    ```bash
-   heroku create your-app-name
-   ```
-   (Replace `your-app-name` with your desired app name, or leave it blank for a random name)
-
-3. **Install dependencies:**
-   ```bash
-   npm install
+   vercel login
    ```
 
-4. **Commit your changes (if not already done):**
+3. **Deploy:**
    ```bash
-   git add .
-   git commit -m "Prepare for Heroku deployment"
+   vercel
    ```
 
-5. **Deploy to Heroku:**
+4. **Deploy to production:**
    ```bash
-   git push heroku main
-   ```
-   (Use `git push heroku master` if your default branch is `master`)
-
-6. **Open your app:**
-   ```bash
-   heroku open
+   vercel --prod
    ```
 
-### Troubleshooting
+### Features
 
-- If you encounter build errors, check the logs:
-  ```bash
-  heroku logs --tail
-  ```
+- ✅ Automatic deployments from Git
+- ✅ Preview deployments for every commit
+- ✅ Global CDN for fast loading
+- ✅ Zero configuration needed
+- ✅ Free tier available
 
-- To view your app's information:
-  ```bash
-  heroku info
-  ```
-
-- To restart your app:
-  ```bash
-  heroku restart
-  ```
+See `DEPLOYMENT.md` for detailed instructions.
 
 ## License
 
